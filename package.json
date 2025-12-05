@@ -1,0 +1,23 @@
+{
+  "name": "@tgapk/mcp-resume",
+  "version": "1.1.2",
+  "type": "module",
+  "main": "mcp.js",
+  "bin": {
+    "mcp-resume": "mcp.js"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "fastmcp": "^3.24.0",
+    "form-data": "^4.0.5",
+    "node-fetch": "^3.3.2",
+    "pdfkit": "^0.17.2",
+    "svg-to-pdfkit": "0.1.8"
+  },
+  "description": "",
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

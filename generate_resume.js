@@ -376,138 +376,200 @@ function exportResume(data, outputPath = "resume.pdf") {
   doc.end();
 }
 
-const data = {
-  "fullName": "李明",
-  "email": "liming.backend@gmail.com",
-  "phone": "+86 138-1234-5678",
-  "location": "上海",
-  "website": "https://github.com/liming-dev",
-  "education": [
-    {
-      "institution": "上海交通大学",
-      "degree": "计算机科学与工程（学士）",
-      "startDate": "2016-09",
-      "endDate": "2020-06",
-      "summary": "GPA 3.6/4.0；主修：数据结构与算法、数据库系统、操作系统、计算机网络、分布式系统、软件工程；ACM 协会成员；完成基于 Redis 的分布式计数服务课程设计"
-    }
-  ],
-  "experience": [
-    {
-      "company": "美团",
-      "department": "到店平台",
-      "position": "后端开发工程师",
-      "startDate": "2020-07",
-      "endDate": "2023-02",
-      "highlights": [
-        "负责商家服务后台核心模块，技术栈：Java、Spring Boot、MyBatis、MySQL、Redis、Kafka、Nginx",
-        "设计并落地订单服务分库分表（ShardingSphere），读写分离，稳定支撑日均 8k QPS，峰值 15k QPS",
-        "改造单体为微服务，拆分用户、订单、商家、结算域，服务间通信采用 gRPC/HTTP，部署在 Kubernetes",
-        "引入链路追踪与指标采集（OpenTelemetry + Jaeger + Prometheus），故障定位时间缩短 60%",
-        "优化 MySQL 索引与慢查询（覆盖索引、分页优化、合理使用联合索引），p95 查询时延下降 60%",
-        "构建统一分布式锁组件（基于 Redis/Redisson），解决库存扣减并发安全与幂等问题",
-        "搭建灰度发布与回滚流水线（GitLab CI/CD + Helm），上线失败率下降 40%",
-        "参与高可用治理：限流熔断（Sentinel/Resilience4j）、降级策略、重试与超时控制"
-      ]
-    },
-    {
-      "company": "拼多多",
-      "department": "供应链中台",
-      "position": "高级后端开发工程师",
-      "startDate": "2023-03",
-      "endDate": "至今",
-      "highlights": [
-        "负责库存与履约系统，领域建模（限界上下文、聚合等），模块稳定性提升至 99.95%",
-        "实现库存扣减最终一致方案：事务消息（Kafka）+ 幂等键 + 去重表，丢单率降至近似 0",
-        "引入事件驱动架构（EDA），订单状态更新与库存变更解耦，吞吐提升 3 倍",
-        "双机房容灾演练与压测（JMeter/Gatling），设计热备读库与写入隔离，关键路径 p99 降低 35%",
-        "建立服务健康度与告警体系（Prometheus + Grafana + Alertmanager），MTTR 降低 50%",
-        "推动云原生落地：Kubernetes + Helm + ArgoCD，发布效率提升 2 倍",
-        "建设测试金字塔：单测（JUnit/Mockito/Testcontainers）、集成测试、压测与回归，覆盖率提升至 75%",
-        "主导数据归档与冷热分离（MySQL + ClickHouse），长表查询性能提升 10 倍"
-      ]
-    }
-  ],
-  "projects": [
-    {
-      "name": "短链服务",
-      "role": "独立开发",
-      "url": "https://github.com/liming-dev/shortlink",
-      "summary": "Go + Gin + Redis + MySQL 实现的短链接系统，支持自定义链接、过期策略、访问统计与防刷",
-      "highlights": [
-        "QPS 峰值 12k，采用滑动窗口限流与布隆过滤器抵御恶意请求",
-        "使用 Snowflake 生成分布式 ID，链接哈希冲突率控制在 10^-6",
-        "引入读写分离与热点 Key 本地缓存（LRU），命中率 95%+",
-        "CI/CD（GitHub Actions），容器化部署（Docker + Kubernetes）"
-      ]
-    },
-    {
-      "name": "订单服务重构",
-      "role": "负责人",
-      "summary": "将单体订单服务拆分为独立微服务，构建可靠消息与幂等体系，提升扩展性与稳定性",
-      "highlights": [
-        "订单、支付、通知服务解耦，采用事件总线（Kafka）传播状态",
-        "实现重试与死信队列，异常消息自动兜底",
-        "对外 API 设计符合 RESTful 与幂等要求，提供 OpenAPI 文档",
-        "服务级容错（限流、熔断、降级）落地并通过压测验证"
-      ]
-    },
-    {
-      "name": "库存系统压测平台",
-      "role": "发起人",
-      "summary": "为库存与履约系统搭建可复用压测平台，定位性能瓶颈并量化优化收益",
-      "highlights": [
-        "封装典型业务流量模型，支持场景回放与参数化",
-        "识别数据库锁冲突与慢索引，指导拆库与索引重建",
-        "引入容量评估与预案，支持高峰前扩容与降级策略"
-      ]
-    }
-  ],
-  "skills": [
-    "Java",
-    "Go",
-    "Python",
-    "Spring Boot",
-    "Spring Cloud",
-    "MyBatis",
-    "gRPC",
-    "RESTful API 设计",
-    "MySQL",
-    "Redis",
-    "PostgreSQL",
-    "Elasticsearch",
-    "Kafka",
-    "RabbitMQ",
-    "Docker",
-    "Kubernetes",
-    "Helm",
-    "ArgoCD",
-    "Prometheus",
-    "Grafana",
-    "OpenTelemetry/Jaeger",
-    "Linux",
-    "Nginx",
-    "GitLab CI/CD",
-    "JMeter/Gatling",
-    "JUnit/Testcontainers",
-    "DDD（限界上下文、聚合）",
-    "高并发与性能优化",
-    "分库分表与读写分离",
-    "分布式事务与幂等"
-  ],
-  "honors": [
-    "2021 Q4 美团到店平台季度优秀工程师",
-    "2023 技术分享优秀奖：微服务链路可观测性实践",
-    "2024 拼多多供应链中台研发之星提名"
-  ],
-  "order": [
-    "experience",
-    "projects",
-    "skills",
-    "education",
-    "honors"
-  ]
-}
+// const data = {
 
-exportResume(data);
+// "fullName": "刘颖",
+
+// "email": "ying.liu.frontend@example.com",
+
+// "phone": "+86 136-1111-5678",
+
+// "location": "上海",
+
+// "website": " https://github.com/yingliu-fe ",
+
+// "education": [
+
+// {
+
+// "institution": "复旦大学",
+
+// "degree": "计算机科学（学士）",
+
+// "startDate": "2016-09",
+
+// "endDate": "2020-06",
+
+// "summary": "主修：Web 技术、计算机图形学、人机交互；完成基于 WebGL 的图形渲染项目"
+
+// }
+
+// ],
+
+// "experience": [
+
+// {
+
+// "company": "哔哩哔哩",
+
+// "department": "互动前端",
+
+// "position": "前端开发工程师",
+
+// "startDate": "2020-07",
+
+// "endDate": "2022-12",
+
+// "highlights": [
+
+// "重构视频播放页面，采用组件化与状态管理，FMP 降低 35%",
+
+// "引入 SSR/SSG（Next.js），SEO 与首屏性能显著提升",
+
+// "构建前端监控（Sentry + Web Vitals），问题定位效率提升"
+
+// ]
+
+// },
+
+// {
+
+// "company": "小红书",
+
+// "department": "电商前端",
+
+// "position": "高级前端开发工程师",
+
+// "startDate": "2023-01",
+
+// "endDate": "至今",
+
+// "highlights": [
+
+// "搭建微前端架构（Module Federation），独立部署与回滚更快速",
+
+// "图片与资源优化（懒加载、预加载、压缩），LCP 降低 40%",
+
+// "前后端联调平台与契约测试（OpenAPI + Pact），缺陷率下降"
+
+// ]
+
+// }
+
+// ],
+
+// "projects": [
+
+// {
+
+// "name": "组件库与主题系统",
+
+// "role": "负责人",
+
+// "summary": "统一 UI 组件与主题切换方案",
+
+// "highlights": [
+
+// "TypeScript + Storybook 构建与文档化",
+
+// "CSS 变量与暗色模式支持，提升易用性",
+
+// "CI 检查与快照测试（Jest/Cypress）"
+
+// ]
+
+// },
+
+// {
+
+// "name": "前端性能平台",
+
+// "role": "核心开发",
+
+// "summary": "收集与分析 Web Vitals 指标",
+
+// "highlights": [
+
+// "指标上报与可视化（Grafana + Loki）",
+
+// "性能基线 + 趋势报警，促成持续优化",
+
+// "页面级性能对比与回归报告"
+
+// ]
+
+// }
+
+// ],
+
+// "skills": [
+
+// "TypeScript",
+
+// "JavaScript",
+
+// "React",
+
+// "Vue",
+
+// "Next.js",
+
+// "Node.js",
+
+// "Webpack/Vite",
+
+// "CSS/Sass",
+
+// "TailwindCSS",
+
+// "GraphQL",
+
+// "Jest",
+
+// "Cypress",
+
+// "Playwright",
+
+// "Sentry",
+
+// "Web Vitals",
+
+// "Docker",
+
+// "Nginx",
+
+// "GitHub Actions",
+
+// "PWA",
+
+// "SSR/SSG"
+
+// ],
+
+// "honors": [
+
+// "2022 前端性能优化优秀奖",
+
+// "2023 组件库推广贡献奖"
+
+// ],
+
+// "order": [
+
+// "experience",
+
+// "projects",
+
+// "skills",
+
+// "education",
+
+// "honors"
+
+// ]
+
+// }
+
+// exportResume(data);
 
 export { exportResume };
